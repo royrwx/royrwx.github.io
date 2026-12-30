@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<title>現代清爽風 · 個人資料（Notion 風格）</title>
+</head>
+<body class="bg-white text-neutral-900 antialiased min-h-screen py-12 px-6">
+  <main class="max-w-2xl mx-auto">
+    <p class="text-xs text-neutral-400">設定 / 個人資料</p>
+    <h1 class="text-[28px] font-bold tracking-tight mt-2">個人資料</h1>
+    <p class="text-sm text-neutral-500 mt-1.5">這些資訊會顯示在你分享的頁面與團隊成員名單中。</p>
+
+    <div class="flex items-center gap-4 mt-10">
+      <div class="w-16 h-16 rounded-full bg-neutral-900 text-white flex items-center justify-center text-xl font-semibold">R</div>
+      <div>
+        <button type="button" class="h-8 px-3 text-[13px] font-medium border border-neutral-200 rounded-md hover:bg-neutral-50">更換頭像</button>
+        <p class="text-xs text-neutral-400 mt-2">建議使用正方形圖片，至少 256 × 256。</p>
+      </div>
+    </div>
+
+    <form class="mt-10 divide-y divide-neutral-100">
+      <div class="py-6 grid sm:grid-cols-[180px_1fr] gap-3 sm:gap-8">
+        <label class="text-sm font-medium pt-2">顯示名稱</label>
+        <input value="Roy" class="h-9 px-3 text-sm bg-neutral-50 border border-transparent rounded-md focus:outline-none focus:bg-white focus:border-neutral-300" />
+      </div>
+      <div class="py-6 grid sm:grid-cols-[180px_1fr] gap-3 sm:gap-8">
+        <label class="text-sm font-medium pt-2">簡介</label>
+        <textarea rows="3" placeholder="簡單介紹你自己…" class="px-3 py-2.5 text-sm bg-neutral-50 border border-transparent rounded-md placeholder:text-neutral-400 focus:outline-none focus:bg-white focus:border-neutral-300 resize-none"></textarea>
+      </div>
+      <div class="py-6 grid sm:grid-cols-[180px_1fr] gap-3 sm:gap-8">
+        <label class="text-sm font-medium pt-2">語言與時區</label>
+        <div class="grid grid-cols-2 gap-3">
+          <select class="h-9 px-2.5 text-sm bg-neutral-50 border border-transparent rounded-md focus:outline-none focus:bg-white focus:border-neutral-300">
+            <option>繁體中文</option><option>English</option><option>日本語</option>
+          </select>
+          <select class="h-9 px-2.5 text-sm bg-neutral-50 border border-transparent rounded-md focus:outline-none focus:bg-white focus:border-neutral-300">
+            <option>Asia/Taipei (GMT+8)</option><option>Asia/Tokyo (GMT+9)</option><option>UTC</option>
+          </select>
+        </div>
+      </div>
+      <div class="py-6 flex items-center justify-between gap-6">
+        <div><p class="text-sm font-medium">公開個人頁面</p><p class="text-xs text-neutral-500 mt-1">允許任何人透過連結查看你的公開頁面。</p></div>
+        <button type="button" role="switch" aria-checked="true" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')!=='true'); this.classList.toggle('bg-neutral-900'); this.classList.toggle('bg-neutral-200'); this.firstElementChild.classList.toggle('translate-x-5')"
+          class="shrink-0 w-11 h-6 rounded-full bg-neutral-900 p-0.5 transition-colors"><span class="block w-5 h-5 rounded-full bg-white translate-x-5 transition-transform"></span></button>
+      </div>
+      <div class="pt-6 flex justify-end gap-2">
+        <button type="button" class="h-9 px-4 text-sm font-medium rounded-md hover:bg-neutral-100">取消</button>
+        <button type="submit" class="h-9 px-5 text-sm font-medium text-white bg-neutral-900 rounded-md hover:bg-neutral-700">儲存</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

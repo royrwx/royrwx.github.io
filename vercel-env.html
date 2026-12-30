@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<title>現代清爽風 · 環境變數（Vercel 風格）</title>
+</head>
+<body class="bg-white text-neutral-900 antialiased min-h-screen">
+  <header class="border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center gap-3 text-sm">
+      <span class="text-lg leading-none">▲</span><span class="text-neutral-300">/</span>
+      <span class="font-medium">core-web-portal</span><span class="text-neutral-300">/</span><span class="text-neutral-500">Settings</span>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-6 py-10 grid md:grid-cols-[200px_1fr] gap-10">
+    <nav class="text-sm space-y-1">
+      <a class="block px-3 py-1.5 rounded-md text-neutral-600 hover:bg-neutral-50" href="#">General</a>
+      <a class="block px-3 py-1.5 rounded-md bg-neutral-100 font-medium" href="#">Environment Variables</a>
+      <a class="block px-3 py-1.5 rounded-md text-neutral-600 hover:bg-neutral-50" href="#">Domains</a>
+      <a class="block px-3 py-1.5 rounded-md text-neutral-600 hover:bg-neutral-50" href="#">Git</a>
+    </nav>
+    <section>
+      <h1 class="text-2xl font-semibold tracking-tight">Environment Variables</h1>
+      <p class="text-sm text-neutral-500 mt-2 leading-relaxed">新增的變數會在下一次部署時生效。敏感值只會顯示一次，請勿把正式金鑰貼進公開 sample。</p>
+
+      <form class="mt-8 border border-neutral-200 rounded-lg overflow-hidden">
+        <div class="p-5 space-y-4">
+          <div id="rows" class="space-y-3">
+            <div class="grid sm:grid-cols-[1fr_1.4fr_auto] gap-3">
+              <input value="NEXT_PUBLIC_APP_NAME" class="h-10 px-3 text-sm font-mono border border-neutral-200 rounded-md focus:outline-none focus:border-black" />
+              <input value="Core Web Portal" class="h-10 px-3 text-sm border border-neutral-200 rounded-md focus:outline-none focus:border-black" />
+              <button type="button" class="h-10 px-3 text-sm text-neutral-400 hover:text-red-600" onclick="this.parentElement.remove()">移除</button>
+            </div>
+            <div class="grid sm:grid-cols-[1fr_1.4fr_auto] gap-3">
+              <input placeholder="KEY" class="h-10 px-3 text-sm font-mono border border-neutral-200 rounded-md placeholder:text-neutral-300 focus:outline-none focus:border-black" />
+              <input placeholder="Value" class="h-10 px-3 text-sm border border-neutral-200 rounded-md placeholder:text-neutral-300 focus:outline-none focus:border-black" />
+              <button type="button" class="h-10 px-3 text-sm text-neutral-400 hover:text-red-600" onclick="this.parentElement.remove()">移除</button>
+            </div>
+          </div>
+          <button type="button" id="add" class="text-sm font-medium text-neutral-600 hover:text-black">+ 新增一列</button>
+          <fieldset class="pt-2">
+            <legend class="text-sm font-medium mb-3">套用環境</legend>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-600">
+              <label class="flex gap-2 items-center"><input type="checkbox" checked class="accent-black" />Production</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" checked class="accent-black" />Preview</label>
+              <label class="flex gap-2 items-center"><input type="checkbox" class="accent-black" />Development</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="px-5 py-3.5 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between">
+          <span class="text-xs text-neutral-400">變更後需要重新部署才會生效</span>
+          <button type="submit" class="h-9 px-5 text-sm font-medium text-white bg-black rounded-md hover:bg-neutral-800">Save</button>
+        </div>
+      </form>
+    </section>
+  </main>
+<script>
+document.getElementById('add').onclick = () => {
+  const row = document.createElement('div');
+  row.className = 'grid sm:grid-cols-[1fr_1.4fr_auto] gap-3';
+  row.innerHTML = '<input placeholder="KEY" class="h-10 px-3 text-sm font-mono border border-neutral-200 rounded-md placeholder:text-neutral-300 focus:outline-none focus:border-black" />' +
+    '<input placeholder="Value" class="h-10 px-3 text-sm border border-neutral-200 rounded-md placeholder:text-neutral-300 focus:outline-none focus:border-black" />' +
+    '<button type="button" class="h-10 px-3 text-sm text-neutral-400 hover:text-red-600" onclick="this.parentElement.remove()">移除</button>';
+  document.getElementById('rows').appendChild(row);
+  row.querySelector('input').focus();
+};
+</script>
+</body>
+</html>
